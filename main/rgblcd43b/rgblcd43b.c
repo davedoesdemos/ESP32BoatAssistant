@@ -14,7 +14,7 @@ esp_err_t rgblcd_panel_init(uint8_t frame_buffer_count, esp_lcd_panel_handle_t *
                                                         // e.g., `16-bit RGB565`: 16, `8-bit RGB888`: 24
     .psram_trans_align = 64,                            // Set to `64` by default
     .num_fbs = frame_buffer_count,                      // Number of frame buffers for the RGB interface, set to `1` by default, greater than `1` for multiple buffering to prevent tearing
-    .bounce_buffer_size_px = 10 * RGB_LCD_H_RES,    // Used to increase the data transfer bandwidth of the RGB interface, usually set to `10 * EXAMPLE_LCD_H_RES`
+    .bounce_buffer_size_px = 4 * RGB_LCD_H_RES,    // Used to increase the data transfer bandwidth of the RGB interface, usually set to `10 * EXAMPLE_LCD_H_RES`
     .clk_src = LCD_CLK_SRC_DEFAULT,                     // Set to `LCD_CLK_SRC_DEFAULT` by default
     .disp_gpio_num = RGB_PIN_NUM_DISP_EN,           // Pin number connected to the LCD DISP signal, can be set to `-1` to disable
     .pclk_gpio_num = RGB_PIN_NUM_PCLK,              // Pin number connected to the LCD PCLK signal
@@ -58,7 +58,9 @@ esp_err_t rgblcd_panel_init(uint8_t frame_buffer_count, esp_lcd_panel_handle_t *
           .pclk_idle_high = 0,    // Level when the PCLK signal is idle, 0: high level, 1: low level
         },
     },
-    .flags.fb_in_psram = 1,       // Set to `1` by default
+    .flags = {
+        .fb_in_psram = 1,       // Set to `1` by default
+    },
 };
 
     // Allocate and initialize the driver

@@ -18,6 +18,17 @@
 
 // Logging
 static const char *TAG = "Boat Assistant: Main";
+static const char *MEMTAG = "Memory Diagnostic";
+
+void memory_diagnostic(){
+    size_t internal_free = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    size_t internal_contiguous = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA);
+    size_t psram_free = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+
+    ESP_LOGW(MEMTAG, "Total Free Internal SRAM : %d bytes", internal_free);
+    ESP_LOGW(MEMTAG, "Largest Contiguous DMA Block: %d bytes (Needed for Bounce Buffer!)", internal_contiguous);
+    ESP_LOGW(MEMTAG, "Total Free External PSRAM: %d bytes", psram_free);
+}
 
 void app_main(void)
 {
@@ -35,16 +46,17 @@ void app_main(void)
     ESP_ERROR_CHECK( ret );
     
     // initialise the rest of the system
-    state_init();
     i2c_init();
     expander_init();
-    touch_reset();
     touch_init();
+    state_init();
     wifi_global_init();
     // mqtt starts from wifistation.c
     // Signalk starts from wifistation.c
+
     display_init();
-    screen_init(disp);
+    screen_init(disp); //GUI
+//memory_diagnostic();
     init_nmea2000_bus();
     bluetooth_init();
     ESP_LOGI(TAG, "System Inits done");

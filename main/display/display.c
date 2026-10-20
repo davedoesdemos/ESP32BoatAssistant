@@ -1,5 +1,8 @@
 #include "display.h"
 
+// Logging
+static const char *TAG = "Boat Assistant: display";
+
 esp_lcd_touch_handle_t touch_handle = NULL;
 lv_display_t *disp = NULL;
 
@@ -15,6 +18,7 @@ void touch_reset(){
 }
 
 void touch_init(){
+    touch_reset();
     // Initialize touch IO (I2C)
     esp_lcd_panel_io_handle_t io_handle = NULL;
     esp_lcd_panel_io_i2c_config_t io_config = ESP_LCD_TOUCH_IO_I2C_GT911_CONFIG();
@@ -64,7 +68,7 @@ void display_init(){
     );
     disp_cfg.profile.use_psram = true;
 
-    lv_display_t *disp = esp_lv_adapter_register_display(&disp_cfg);
+    disp = esp_lv_adapter_register_display(&disp_cfg);
     assert(disp != NULL);
     // Register input device
     esp_lv_adapter_touch_config_t touch_cfg = ESP_LV_ADAPTER_TOUCH_DEFAULT_CONFIG(disp, touch_handle);
