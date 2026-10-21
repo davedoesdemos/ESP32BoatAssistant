@@ -46,7 +46,7 @@ void touch_init(){
 
 void display_init(){
     const esp_lv_adapter_rotation_t rotation = ESP_LV_ADAPTER_ROTATE_0;
-    const esp_lv_adapter_tear_avoid_mode_t tear_mode = ESP_LV_ADAPTER_TEAR_AVOID_MODE_DEFAULT_RGB;
+    const esp_lv_adapter_tear_avoid_mode_t tear_mode = ESP_LV_ADAPTER_TEAR_AVOID_MODE_DOUBLE_FULL;
     const uint8_t frame_buffer_count = esp_lv_adapter_get_required_frame_buffer_count(tear_mode, rotation);
 
     esp_lcd_panel_handle_t panel_handle = NULL;
@@ -66,6 +66,7 @@ void display_init(){
         RGB_LCD_V_RES,   // Vertical resolution
         rotation         // Rotation
     );
+    disp_cfg.tear_avoid_mode = tear_mode;
     disp_cfg.profile.use_psram = true;
 
     disp = esp_lv_adapter_register_display(&disp_cfg);
