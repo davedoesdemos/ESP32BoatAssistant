@@ -217,6 +217,45 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base, int32_
                             xQueueSend(msg_queue, &packet, 0);
                             break;
                         }
+                        // Water Tank Stern
+                        case MQTT_TOPIC_WATERTANKSTERN_LEVEL_PERCENT: {
+                            packet.id = TOPIC_VICTRON_WATERTANKSTERN_LEVEL_PERCENT;
+                            packet.value.value_float = value_node->valuedouble;
+                            xQueueSend(msg_queue, &packet, 0);
+                            break;
+                        }
+                        case MQTT_TOPIC_WATERTANKSTERN_LEVEL_LITRES: {
+                            packet.id = TOPIC_VICTRON_WATERTANKSTERN_LEVEL_LITRES;
+                            packet.value.value_float = value_node->valuedouble;
+                            xQueueSend(msg_queue, &packet, 0);
+                            break;
+                        }
+                        case MQTT_TOPIC_WATERTANKSTERN_CAPACITY: {
+                            packet.id = TOPIC_VICTRON_WATERTANKSTERN_CAPACITY;
+                            packet.value.value_float = value_node->valuedouble;
+                            xQueueSend(msg_queue, &packet, 0);
+                            break;
+                        }
+                        // Water Tank Bow
+                        case MQTT_TOPIC_WATERTANKBOW_LEVEL_PERCENT: {
+                            packet.id = TOPIC_VICTRON_WATERTANKBOW_LEVEL_PERCENT;
+                            packet.value.value_float = value_node->valuedouble;
+                            xQueueSend(msg_queue, &packet, 0);
+                            break;
+                        }
+                        case MQTT_TOPIC_WATERTANKBOW_LEVEL_LITRES: {
+                            packet.id = TOPIC_VICTRON_WATERTANKBOW_LEVEL_LITRES;
+                            packet.value.value_float = value_node->valuedouble;
+                            xQueueSend(msg_queue, &packet, 0);
+                            break;
+                        }
+                        case MQTT_TOPIC_WATERTANKBOW_CAPACITY: {
+                            packet.id = TOPIC_VICTRON_WATERTANKBOW_CAPACITY;
+                            packet.value.value_float = value_node->valuedouble;
+                            xQueueSend(msg_queue, &packet, 0);
+                            break;
+                        }
+                        // Inverter
                         case MQTT_TOPIC_INVERTER_AC_VOLTAGE: {
                             packet.id = TOPIC_VICTRON_INVERTER_AC_VOLTAGE;
                             packet.value.value_float = value_node->valuedouble;

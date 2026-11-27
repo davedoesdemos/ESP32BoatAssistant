@@ -57,6 +57,8 @@ void display_init(){
     // https://docs.espressif.com/projects/esp-iot-solution/en/latest/display/tools/esp_lvgl_adapter.html
     // Initialize the adapter
     esp_lv_adapter_config_t cfg = ESP_LV_ADAPTER_DEFAULT_CONFIG();
+    cfg.task_core_id = 1;
+    cfg.task_min_delay_ms = 5; 
     ESP_ERROR_CHECK(esp_lv_adapter_init(&cfg));
     // Register the display
     esp_lv_adapter_display_config_t disp_cfg = ESP_LV_ADAPTER_DISPLAY_RGB_DEFAULT_CONFIG(

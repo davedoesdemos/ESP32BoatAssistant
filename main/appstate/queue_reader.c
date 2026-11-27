@@ -193,7 +193,27 @@ static void queue_reader_cb(lv_timer_t * timer)
                 state_set_victron_dieseltank_level_litres((int)round(packet.value.value_float*1000));
                 break;
             case TOPIC_VICTRON_DIESELTANK_CAPACITY:
-                state_set_victron_dieseltank_capacity((int)round(packet.value.value_float));
+                state_set_victron_dieseltank_capacity((int)round(packet.value.value_float*1000));
+                break;
+            // Water Tank Stern
+            case TOPIC_VICTRON_WATERTANKSTERN_LEVEL_PERCENT:
+                state_set_victron_watertankstern_level_percent((int)round(packet.value.value_float));
+                break;
+            case TOPIC_VICTRON_WATERTANKSTERN_LEVEL_LITRES:
+                state_set_victron_watertankstern_level_litres((int)round(packet.value.value_float*1000));
+                break;
+            case TOPIC_VICTRON_WATERTANKSTERN_CAPACITY:
+                state_set_victron_watertankstern_capacity((int)round(packet.value.value_float*1000));
+                break;
+            // Water Tank Bow
+            case TOPIC_VICTRON_WATERTANKBOW_LEVEL_PERCENT:
+                state_set_victron_watertankbow_level_percent((int)round(packet.value.value_float));
+                break;
+            case TOPIC_VICTRON_WATERTANKBOW_LEVEL_LITRES:
+                state_set_victron_watertankbow_level_litres((int)round(packet.value.value_float*1000));
+                break;
+            case TOPIC_VICTRON_WATERTANKBOW_CAPACITY:
+                state_set_victron_watertankbow_capacity((int)round(packet.value.value_float*1000));
                 break;
             // Inverter
             case TOPIC_VICTRON_INVERTER_AC_VOLTAGE:

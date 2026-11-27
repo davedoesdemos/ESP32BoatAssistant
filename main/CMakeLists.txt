@@ -17,6 +17,8 @@ idf_component_register(
         "gui/screens/screen_wifi.c"
         "gui/screens/screen_nmea.c"
         "gui/screens/screen_fuel.c"
+        "gui/screens/screen_water.c"
+        "gui/screens/screen_summary.c"
         "mqtt/mqtt.c"
         "signalk/signalk.c"
         "i2c/i2c.c"

@@ -139,6 +139,27 @@
     extern lv_subject_t * const state_victron_dieseltank_remaining_miles_text;
     extern lv_subject_t * const state_victron_dieseltank_remaining_heating;
     extern lv_subject_t * const state_victron_dieseltank_remaining_heating_text;
+    // Water Tank Stern
+    extern lv_subject_t * const state_victron_watertankstern_level_percent;
+    extern lv_subject_t * const state_victron_watertankstern_level_percent_text;
+    extern lv_subject_t * const state_victron_watertankstern_level_litres;
+    extern lv_subject_t * const state_victron_watertankstern_level_litres_text;
+    extern lv_subject_t * const state_victron_watertankstern_capacity;
+    extern lv_subject_t * const state_victron_watertankstern_capacity_text;
+    // Water Tank Bow
+    extern lv_subject_t * const state_victron_watertankbow_level_percent;
+    extern lv_subject_t * const state_victron_watertankbow_level_percent_text;
+    extern lv_subject_t * const state_victron_watertankbow_level_litres;
+    extern lv_subject_t * const state_victron_watertankbow_level_litres_text;
+    extern lv_subject_t * const state_victron_watertankbow_capacity;
+    extern lv_subject_t * const state_victron_watertankbow_capacity_text;
+    // Water Tanks Total
+    extern lv_subject_t * const state_victron_watertankstotal_level_percent;
+    extern lv_subject_t * const state_victron_watertankstotal_level_percent_text;
+    extern lv_subject_t * const state_victron_watertankstotal_level_litres;
+    extern lv_subject_t * const state_victron_watertankstotal_level_litres_text;
+    extern lv_subject_t * const state_victron_watertankstotal_capacity;
+    extern lv_subject_t * const state_victron_watertankstotal_capacity_text;
     // Inverter
     extern lv_subject_t * const state_victron_inverter_ac_voltage;
     extern lv_subject_t * const state_victron_inverter_ac_voltage_text;
@@ -228,6 +249,14 @@ void state_init(void);
     void state_set_victron_dieseltank_level_percent(int32_t value);
     void state_set_victron_dieseltank_level_litres(int32_t value);
     void state_set_victron_dieseltank_capacity(int32_t value);
+    // Water Tank Stern
+    void state_set_victron_watertankstern_level_percent(int32_t value);
+    void state_set_victron_watertankstern_level_litres(int32_t value);
+    void state_set_victron_watertankstern_capacity(int32_t value);
+    // Water Tank Bow
+    void state_set_victron_watertankbow_level_percent(int32_t value);
+    void state_set_victron_watertankbow_level_litres(int32_t value);
+    void state_set_victron_watertankbow_capacity(int32_t value);
     // Inverter
     void state_set_victron_inverter_ac_voltage(int32_t value);
     void state_set_victron_inverter_ac_current(float value);

@@ -9,7 +9,7 @@
 #include "lvgl.h"
 #include "state.h"
 
-// Unique identifiers for each Victron parameter
+// Unique identifiers for each packet type
 typedef enum {
 // -----Ruuvi-----
     // Ruuvi Tag 1
@@ -83,6 +83,14 @@ typedef enum {
     TOPIC_VICTRON_DIESELTANK_LEVEL_PERCENT,
     TOPIC_VICTRON_DIESELTANK_LEVEL_LITRES,
     TOPIC_VICTRON_DIESELTANK_CAPACITY,
+    // Water Tank Stern
+    TOPIC_VICTRON_WATERTANKSTERN_LEVEL_PERCENT,
+    TOPIC_VICTRON_WATERTANKSTERN_LEVEL_LITRES,
+    TOPIC_VICTRON_WATERTANKSTERN_CAPACITY,
+    // Water Tank Bow
+    TOPIC_VICTRON_WATERTANKBOW_LEVEL_PERCENT,
+    TOPIC_VICTRON_WATERTANKBOW_LEVEL_LITRES,
+    TOPIC_VICTRON_WATERTANKBOW_CAPACITY,
     // Inverter
     TOPIC_VICTRON_INVERTER_AC_VOLTAGE,
     TOPIC_VICTRON_INVERTER_AC_CURRENT,

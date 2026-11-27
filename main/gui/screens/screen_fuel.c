@@ -46,7 +46,7 @@ void screen_fuel_layout(lv_obj_t *screen_fuel) {
         lv_obj_set_height(column0_container, lv_pct(100));
         lv_obj_set_width(column0_container, 200);
 
-            // Bar: Fuel (Size: 150x150)
+            // Bar: Fuel
             lv_obj_t *fuel_bar = lv_bar_create(column0_container);
             lv_obj_set_size(fuel_bar, 130, lv_pct(95));
             lv_obj_set_style_pad_all(fuel_bar, 0, LV_PART_MAIN);

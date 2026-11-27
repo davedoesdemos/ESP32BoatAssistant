@@ -164,6 +164,33 @@ typedef struct {
             lv_subject_t remaining_heating;
             lv_subject_t remaining_heating_text;
         } dieseltank;
+        // Water Tank Stern
+        struct {
+            lv_subject_t level_percent;
+            lv_subject_t level_percent_text;
+            lv_subject_t level_litres;
+            lv_subject_t level_litres_text;
+            lv_subject_t capacity;
+            lv_subject_t capacity_text;
+        } watertankstern;
+        // Water Tank Bow
+        struct {
+            lv_subject_t level_percent;
+            lv_subject_t level_percent_text;
+            lv_subject_t level_litres;
+            lv_subject_t level_litres_text;
+            lv_subject_t capacity;
+            lv_subject_t capacity_text;
+        } watertankbow;
+        // Water Tanks Total
+        struct {
+            lv_subject_t level_percent;
+            lv_subject_t level_percent_text;
+            lv_subject_t level_litres;
+            lv_subject_t level_litres_text;
+            lv_subject_t capacity;
+            lv_subject_t capacity_text;
+        } watertankstotal;
         // Inverter
         struct {
             lv_subject_t ac_voltage;
@@ -316,6 +343,27 @@ static system_state_t system_state;
     lv_subject_t * const state_victron_dieseltank_remaining_miles_text = &system_state.victron.dieseltank.remaining_miles_text;
     lv_subject_t * const state_victron_dieseltank_remaining_heating = &system_state.victron.dieseltank.remaining_heating;
     lv_subject_t * const state_victron_dieseltank_remaining_heating_text = &system_state.victron.dieseltank.remaining_heating_text;
+    // Water Tank Stern
+    lv_subject_t * const state_victron_watertankstern_level_percent = &system_state.victron.watertankstern.level_percent;
+    lv_subject_t * const state_victron_watertankstern_level_percent_text = &system_state.victron.watertankstern.level_percent_text;
+    lv_subject_t * const state_victron_watertankstern_level_litres = &system_state.victron.watertankstern.level_litres;
+    lv_subject_t * const state_victron_watertankstern_level_litres_text = &system_state.victron.watertankstern.level_litres_text;
+    lv_subject_t * const state_victron_watertankstern_capacity = &system_state.victron.watertankstern.capacity;
+    lv_subject_t * const state_victron_watertankstern_capacity_text = &system_state.victron.watertankstern.capacity_text;
+    // Water Tank Bow
+    lv_subject_t * const state_victron_watertankbow_level_percent = &system_state.victron.watertankbow.level_percent;
+    lv_subject_t * const state_victron_watertankbow_level_percent_text = &system_state.victron.watertankbow.level_percent_text;
+    lv_subject_t * const state_victron_watertankbow_level_litres = &system_state.victron.watertankbow.level_litres;
+    lv_subject_t * const state_victron_watertankbow_level_litres_text = &system_state.victron.watertankbow.level_litres_text;
+    lv_subject_t * const state_victron_watertankbow_capacity = &system_state.victron.watertankbow.capacity;
+    lv_subject_t * const state_victron_watertankbow_capacity_text = &system_state.victron.watertankbow.capacity_text;
+    // Water Tanks Total
+    lv_subject_t * const state_victron_watertankstotal_level_percent = &system_state.victron.watertankstotal.level_percent;
+    lv_subject_t * const state_victron_watertankstotal_level_percent_text = &system_state.victron.watertankstotal.level_percent_text;
+    lv_subject_t * const state_victron_watertankstotal_level_litres = &system_state.victron.watertankstotal.level_litres;
+    lv_subject_t * const state_victron_watertankstotal_level_litres_text = &system_state.victron.watertankstotal.level_litres_text;
+    lv_subject_t * const state_victron_watertankstotal_capacity = &system_state.victron.watertankstotal.capacity;
+    lv_subject_t * const state_victron_watertankstotal_capacity_text = &system_state.victron.watertankstotal.capacity_text;
     // Inverter
     lv_subject_t * const state_victron_inverter_ac_voltage = &system_state.victron.inverter.ac_voltage;
     lv_subject_t * const state_victron_inverter_ac_voltage_text = &system_state.victron.inverter.ac_voltage_text;
@@ -460,6 +508,27 @@ static system_state_t system_state;
     static char state_victron_dieseltank_remaining_miles_text_prev_buf[16] = "---";
     static char state_victron_dieseltank_remaining_heating_text_buf[16] = "---";
     static char state_victron_dieseltank_remaining_heating_text_prev_buf[16] = "---";
+    // Water Tank Stern
+    static char state_victron_watertankstern_level_percent_text_buf[16] = "---";
+    static char state_victron_watertankstern_level_percent_text_prev_buf[16] = "---";
+    static char state_victron_watertankstern_level_litres_text_buf[16] = "---";
+    static char state_victron_watertankstern_level_litres_text_prev_buf[16] = "---";
+    static char state_victron_watertankstern_capacity_text_buf[16] = "---";
+    static char state_victron_watertankstern_capacity_text_prev_buf[16] = "---";
+    // Water Tank Bow
+    static char state_victron_watertankbow_level_percent_text_buf[16] = "---";
+    static char state_victron_watertankbow_level_percent_text_prev_buf[16] = "---";
+    static char state_victron_watertankbow_level_litres_text_buf[16] = "---";
+    static char state_victron_watertankbow_level_litres_text_prev_buf[16] = "---";
+    static char state_victron_watertankbow_capacity_text_buf[16] = "---";
+    static char state_victron_watertankbow_capacity_text_prev_buf[16] = "---";
+    // Water Tanks Total
+    static char state_victron_watertankstotal_level_percent_text_buf[16] = "---";
+    static char state_victron_watertankstotal_level_percent_text_prev_buf[16] = "---";
+    static char state_victron_watertankstotal_level_litres_text_buf[16] = "---";
+    static char state_victron_watertankstotal_level_litres_text_prev_buf[16] = "---";
+    static char state_victron_watertankstotal_capacity_text_buf[16] = "---";
+    static char state_victron_watertankstotal_capacity_text_prev_buf[16] = "---";
     // Inverter
     static char state_victron_inverter_ac_voltage_text_buf[16] = "---";
     static char state_victron_inverter_ac_voltage_text_prev_buf[16] = "---";
@@ -622,7 +691,7 @@ void state_init(void) {
         lv_subject_init_string(&system_state.victron.dieseltank.level_percent_text, state_victron_dieseltank_level_percent_text_buf, state_victron_dieseltank_level_percent_text_prev_buf, sizeof(state_victron_dieseltank_level_percent_text_buf), "---");
         lv_subject_init_int(&system_state.victron.dieseltank.level_litres, 0);
         lv_subject_init_string(&system_state.victron.dieseltank.level_litres_text, state_victron_dieseltank_level_litres_text_buf, state_victron_dieseltank_level_litres_text_prev_buf, sizeof(state_victron_dieseltank_level_litres_text_buf), "---");
-        lv_subject_init_int(&system_state.victron.dieseltank.capacity, 0);
+        lv_subject_init_int(&system_state.victron.dieseltank.capacity, 1);
         lv_subject_init_string(&system_state.victron.dieseltank.capacity_text, state_victron_dieseltank_capacity_text_buf, state_victron_dieseltank_capacity_text_prev_buf, sizeof(state_victron_dieseltank_capacity_text_buf), "---");
         lv_subject_init_int(&system_state.victron.dieseltank.remaining_hours, 0);
         lv_subject_init_string(&system_state.victron.dieseltank.remaining_hours_text, state_victron_dieseltank_remaining_hours_text_buf, state_victron_dieseltank_remaining_hours_text_prev_buf, sizeof(state_victron_dieseltank_remaining_hours_text_buf), "---");
@@ -630,6 +699,27 @@ void state_init(void) {
         lv_subject_init_string(&system_state.victron.dieseltank.remaining_miles_text, state_victron_dieseltank_remaining_miles_text_buf, state_victron_dieseltank_remaining_miles_text_prev_buf, sizeof(state_victron_dieseltank_remaining_miles_text_buf), "---");
         lv_subject_init_int(&system_state.victron.dieseltank.remaining_heating, 0);
         lv_subject_init_string(&system_state.victron.dieseltank.remaining_heating_text, state_victron_dieseltank_remaining_heating_text_buf, state_victron_dieseltank_remaining_heating_text_prev_buf, sizeof(state_victron_dieseltank_remaining_heating_text_buf), "---");
+        // Water Tank Stern
+        lv_subject_init_int(&system_state.victron.watertankstern.level_percent, 0);
+        lv_subject_init_string(&system_state.victron.watertankstern.level_percent_text, state_victron_watertankstern_level_percent_text_buf, state_victron_watertankstern_level_percent_text_prev_buf, sizeof(state_victron_watertankstern_level_percent_text_buf), "---");
+        lv_subject_init_int(&system_state.victron.watertankstern.level_litres, 0);
+        lv_subject_init_string(&system_state.victron.watertankstern.level_litres_text, state_victron_watertankstern_level_litres_text_buf, state_victron_watertankstern_level_litres_text_prev_buf, sizeof(state_victron_watertankstern_level_litres_text_buf), "---");
+        lv_subject_init_int(&system_state.victron.watertankstern.capacity, 1);
+        lv_subject_init_string(&system_state.victron.watertankstern.capacity_text, state_victron_watertankstern_capacity_text_buf, state_victron_watertankstern_capacity_text_prev_buf, sizeof(state_victron_watertankstern_capacity_text_buf), "---");
+        // Water Tank Bow
+        lv_subject_init_int(&system_state.victron.watertankbow.level_percent, 0);
+        lv_subject_init_string(&system_state.victron.watertankbow.level_percent_text, state_victron_watertankbow_level_percent_text_buf, state_victron_watertankbow_level_percent_text_prev_buf, sizeof(state_victron_watertankbow_level_percent_text_buf), "---");
+        lv_subject_init_int(&system_state.victron.watertankbow.level_litres, 0);
+        lv_subject_init_string(&system_state.victron.watertankbow.level_litres_text, state_victron_watertankbow_level_litres_text_buf, state_victron_watertankbow_level_litres_text_prev_buf, sizeof(state_victron_watertankbow_level_litres_text_buf), "---");
+        lv_subject_init_int(&system_state.victron.watertankbow.capacity, 1);
+        lv_subject_init_string(&system_state.victron.watertankbow.capacity_text, state_victron_watertankbow_capacity_text_buf, state_victron_watertankbow_capacity_text_prev_buf, sizeof(state_victron_watertankbow_capacity_text_buf), "---");
+        // Water Tanks Total
+        lv_subject_init_int(&system_state.victron.watertankstotal.level_percent, 0);
+        lv_subject_init_string(&system_state.victron.watertankstotal.level_percent_text, state_victron_watertankstotal_level_percent_text_buf, state_victron_watertankstotal_level_percent_text_prev_buf, sizeof(state_victron_watertankstotal_level_percent_text_buf), "---");
+        lv_subject_init_int(&system_state.victron.watertankstotal.level_litres, 0);
+        lv_subject_init_string(&system_state.victron.watertankstotal.level_litres_text, state_victron_watertankstotal_level_litres_text_buf, state_victron_watertankstotal_level_litres_text_prev_buf, sizeof(state_victron_watertankstotal_level_litres_text_buf), "---");
+        lv_subject_init_int(&system_state.victron.watertankstotal.capacity, 1);
+        lv_subject_init_string(&system_state.victron.watertankstotal.capacity_text, state_victron_watertankstotal_capacity_text_buf, state_victron_watertankstotal_capacity_text_prev_buf, sizeof(state_victron_watertankstotal_capacity_text_buf), "---");
         // Inverter
         lv_subject_init_int(&system_state.victron.inverter.ac_voltage, 0);
         lv_subject_init_string(&system_state.victron.inverter.ac_voltage_text, state_victron_inverter_ac_voltage_text_buf, state_victron_inverter_ac_voltage_text_prev_buf, sizeof(state_victron_inverter_ac_voltage_text_buf), "---");
@@ -993,6 +1083,78 @@ void state_set_victron_dieseltank_capacity(int32_t value) {
     char temp[16];
     snprintf(temp, sizeof(temp), "%dl", (int)value);
     lv_subject_set_string(&system_state.victron.dieseltank.capacity_text, temp);
+}
+// Water Tank Stern
+void state_set_victron_watertankstern_level_percent(int32_t value) {
+    lv_subject_set_int(&system_state.victron.watertankstern.level_percent, value);
+    char temp[16];
+    snprintf(temp, sizeof(temp), "%d%%", (int)value);
+    lv_subject_set_string(&system_state.victron.watertankstern.level_percent_text, temp);
+}
+void state_set_victron_watertankstern_level_litres(int32_t value) {
+    lv_subject_set_int(&system_state.victron.watertankstern.level_litres, value);
+    char temp[16];
+    int total_litres= value + lv_subject_get_int(&system_state.victron.watertankbow.level_litres);
+    snprintf(temp, sizeof(temp), "%dl", (int)value);
+    lv_subject_set_string(&system_state.victron.watertankstern.level_litres_text, temp);
+    snprintf(temp, sizeof(temp), "%dl", total_litres);
+    lv_subject_set_string(&system_state.victron.watertankstotal.level_litres_text, temp);
+    int total_percent = 0;
+    int total_capacity = lv_subject_get_int(&system_state.victron.watertankstotal.capacity);
+    if (total_capacity > 0) {
+        total_percent = (int)round((float)total_litres / (float)lv_subject_get_int(&system_state.victron.watertankstotal.capacity) * 100.0f);
+    } else {
+        total_percent = 0;
+    }
+    lv_subject_set_int(&system_state.victron.watertankstotal.level_percent, total_percent);
+    snprintf(temp, sizeof(temp), "%d%%", (int)total_percent);
+    lv_subject_set_string(&system_state.victron.watertankstotal.level_percent_text, temp);
+}
+void state_set_victron_watertankstern_capacity(int32_t value) {
+    lv_subject_set_int(&system_state.victron.watertankstern.capacity, value);
+    char temp[16];
+    snprintf(temp, sizeof(temp), "%dl", (int)value);
+    lv_subject_set_string(&system_state.victron.watertankstern.capacity_text, temp);
+    int total_capacity = value + lv_subject_get_int(&system_state.victron.watertankbow.capacity);
+    lv_subject_set_int(&system_state.victron.watertankstotal.capacity, total_capacity);
+    snprintf(temp, sizeof(temp), "%dl", (int)total_capacity);
+    lv_subject_set_string(&system_state.victron.watertankstotal.capacity_text, temp);
+}
+// Water Tank Bow
+void state_set_victron_watertankbow_level_percent(int32_t value) {
+    lv_subject_set_int(&system_state.victron.watertankbow.level_percent, value);
+    char temp[16];
+    snprintf(temp, sizeof(temp), "%d%%", (int)value);
+    lv_subject_set_string(&system_state.victron.watertankbow.level_percent_text, temp);
+}
+void state_set_victron_watertankbow_level_litres(int32_t value) {
+    lv_subject_set_int(&system_state.victron.watertankbow.level_litres, value);
+    char temp[16];
+    int total_litres= value + lv_subject_get_int(&system_state.victron.watertankstern.level_litres);
+    snprintf(temp, sizeof(temp), "%dl", (int)value);
+    lv_subject_set_string(&system_state.victron.watertankbow.level_litres_text, temp);
+    snprintf(temp, sizeof(temp), "%dl", total_litres);
+    lv_subject_set_string(&system_state.victron.watertankstotal.level_litres_text, temp);
+    int total_percent = 0;
+    int total_capacity = lv_subject_get_int(&system_state.victron.watertankstotal.capacity);
+    if (total_capacity > 0) {
+        total_percent = (int)round((float)total_litres / (float)lv_subject_get_int(&system_state.victron.watertankstotal.capacity) * 100.0f);
+    } else {
+        total_percent = 0;
+    }
+    lv_subject_set_int(&system_state.victron.watertankstotal.level_percent, total_percent);
+    snprintf(temp, sizeof(temp), "%d%%", (int)total_percent);
+    lv_subject_set_string(&system_state.victron.watertankstotal.level_percent_text, temp);
+}
+void state_set_victron_watertankbow_capacity(int32_t value) {
+    lv_subject_set_int(&system_state.victron.watertankbow.capacity, value);
+    char temp[16];
+    snprintf(temp, sizeof(temp), "%dl", (int)value);
+    lv_subject_set_string(&system_state.victron.watertankbow.capacity_text, temp);
+    int total_capacity = value + lv_subject_get_int(&system_state.victron.watertankstern.capacity);
+    lv_subject_set_int(&system_state.victron.watertankstotal.capacity, total_capacity);
+    snprintf(temp, sizeof(temp), "%dl", (int)total_capacity);
+    lv_subject_set_string(&system_state.victron.watertankstotal.capacity_text, temp);
 }
 // Inverter
 void state_set_victron_inverter_ac_voltage(int32_t value) {

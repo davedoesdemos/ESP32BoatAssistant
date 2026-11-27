@@ -3,6 +3,9 @@
 // Logging
 static const char *TAG = "Boat Assistant: GUI";
 
+// Keep a reference to your tileview
+static lv_obj_t * tileview; 
+
 // Timer callback function checked periodically by LVGL
 void backlight_check_timer_cb(lv_timer_t * timer) {
     static bool backlight_is_on = true;
@@ -24,6 +27,17 @@ void backlight_check_timer_cb(lv_timer_t * timer) {
     }
 }
 
+// Callback function to switch to a specific tile when a button is clicked
+void switch_tile_by_index_cb(lv_event_t * e) {
+    // Unpack column and row from user_data
+    uintptr_t packed = (uintptr_t)lv_event_get_user_data(e);
+    uint8_t col_id = (packed >> 8) & 0xFF;
+    uint8_t row_id = packed & 0xFF;
+
+    // Switch to the tile at (col_id, row_id)
+    lv_obj_set_tile_id(tileview, col_id, row_id, LV_ANIM_ON);
+}
+
 void screen_init(lv_display_t *disp) {
         // Start the adapter task
     ESP_ERROR_CHECK(esp_lv_adapter_start());
@@ -33,20 +47,23 @@ void screen_init(lv_display_t *disp) {
         lv_obj_t *base_screen = lv_display_get_screen_active(disp);
 
         // Create tileview to house "screens"
-        lv_obj_t *tileview = lv_tileview_create(base_screen);
+        tileview = lv_tileview_create(base_screen);
         lv_obj_set_size(tileview, LV_PCT(100), LV_PCT(100));
         lv_obj_align(tileview, LV_ALIGN_CENTER, 0, 0);
 
         // Create tiles to act as screens
         // First row is settings
         lv_obj_t *screen_nmea_settings = lv_tileview_add_tile(tileview, 0, 0, LV_DIR_RIGHT| LV_DIR_BOTTOM);
-        lv_obj_t *screen_settings = lv_tileview_add_tile(tileview, 1, 0, LV_DIR_LEFT | LV_DIR_RIGHT| LV_DIR_BOTTOM);
+        lv_obj_t *screen_settings = lv_tileview_add_tile(tileview, 1, 0, LV_DIR_LEFT | LV_DIR_RIGHT | LV_DIR_BOTTOM);
         lv_obj_t *screen_wifi = lv_tileview_add_tile(tileview, 2, 0, LV_DIR_LEFT | LV_DIR_BOTTOM);
         // Second Row is data screens
-        lv_obj_t *screen_nmea = lv_tileview_add_tile(tileview, 0, 1, LV_DIR_RIGHT | LV_DIR_TOP);
-        lv_obj_t *screen_environment = lv_tileview_add_tile(tileview, 1, 1, LV_DIR_LEFT | LV_DIR_RIGHT | LV_DIR_TOP);
-        lv_obj_t *screen_victron = lv_tileview_add_tile(tileview, 2, 1, LV_DIR_LEFT | LV_DIR_RIGHT | LV_DIR_TOP);
-        lv_obj_t *screen_fuel = lv_tileview_add_tile(tileview, 3, 1, LV_DIR_LEFT);
+        lv_obj_t *screen_nmea = lv_tileview_add_tile(tileview, 0, 1, LV_DIR_RIGHT | LV_DIR_TOP | LV_DIR_TOP | LV_DIR_BOTTOM);
+        lv_obj_t *screen_summary = lv_tileview_add_tile(tileview, 1, 1, LV_DIR_LEFT | LV_DIR_RIGHT | LV_DIR_TOP | LV_DIR_BOTTOM);
+        lv_obj_t *screen_victron = lv_tileview_add_tile(tileview, 2, 1, LV_DIR_LEFT | LV_DIR_TOP | LV_DIR_TOP | LV_DIR_BOTTOM);
+        // Third Row Experimental
+        lv_obj_t *screen_fuel = lv_tileview_add_tile(tileview, 0, 2, LV_DIR_RIGHT | LV_DIR_RIGHT | LV_DIR_TOP);
+        lv_obj_t *screen_environment = lv_tileview_add_tile(tileview, 1, 2, LV_DIR_LEFT | LV_DIR_RIGHT | LV_DIR_TOP);
+        lv_obj_t *screen_water = lv_tileview_add_tile(tileview, 2, 2, LV_DIR_LEFT | LV_DIR_TOP);
         // Set default screen
         lv_tileview_set_tile_by_index(tileview, 1, 1, LV_ANIM_OFF);
         
@@ -61,7 +78,7 @@ void screen_init(lv_display_t *disp) {
         lv_obj_set_style_radius(status_bar, 0, 0);
         lv_obj_set_layout(status_bar, LV_LAYOUT_FLEX);
         lv_obj_set_flex_flow(status_bar, LV_FLEX_FLOW_ROW);
-        lv_obj_set_flex_align(status_bar, LV_FLEX_ALIGN_SPACE_EVENLY, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+        lv_obj_set_flex_align(status_bar, LV_FLEX_ALIGN_SPACE_EVENLY, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_SPACE_EVENLY);
         // Wifi Status label
         //lv_obj_t * container_wifi = lv_obj_create(status_bar);
         //lv_obj_remove_style_all(container_wifi);
@@ -72,6 +89,7 @@ void screen_init(lv_display_t *disp) {
         //    lv_label_set_text(lbl_wifi, "Wifi: ");
         //    lv_obj_t * lbl_netstatus = lv_label_create(container_wifi);
         //    lv_label_bind_text(lbl_netstatus, state_system_wifi_status_text, NULL);
+        /*
         // Memory Free label
         lv_obj_t * container_memory = lv_obj_create(status_bar);
         lv_obj_remove_style_all(container_memory);
@@ -82,6 +100,17 @@ void screen_init(lv_display_t *disp) {
             lv_label_set_text(lbl_wifi, "Free Memory: ");
             lv_obj_t * lbl_netstatus = lv_label_create(container_memory);
             lv_label_bind_text(lbl_netstatus, state_system_memory_free_text, NULL);
+        */
+        // Water Remaining label
+        lv_obj_t * container_water = lv_obj_create(status_bar);
+        lv_obj_remove_style_all(container_water);
+        lv_obj_set_size(container_water, lv_pct(15),lv_pct(100));
+        lv_obj_set_flex_flow(container_water, LV_FLEX_FLOW_ROW);
+        lv_obj_set_flex_align(container_water, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+            lv_obj_t * lbl_water = lv_label_create(container_water);
+            lv_label_set_text(lbl_water, "Water: ");
+            lv_obj_t * lbl_water2 = lv_label_create(container_water);
+            lv_label_bind_text(lbl_water2, state_victron_watertankstotal_level_litres_text, NULL);
         // Inside Temperature label
         lv_obj_t * container_temp_in = lv_obj_create(status_bar);
         lv_obj_remove_style_all(container_temp_in);
@@ -134,6 +163,8 @@ void screen_init(lv_display_t *disp) {
         screen_environment_layout(screen_environment);
         screen_victron_layout(screen_victron);
         screen_fuel_layout(screen_fuel);
+        screen_water_layout(screen_water);
+        screen_summary_layout(screen_summary);
 
         // Finish and show everything
         esp_lv_adapter_unlock();
