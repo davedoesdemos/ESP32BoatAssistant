@@ -276,11 +276,11 @@ static system_state_t system_state;
     lv_subject_t * const state_nmea_environment_temperature_inside = &system_state.nmea.environment.temperature_inside;
     lv_subject_t * const state_nmea_environment_humidity_inside = &system_state.nmea.environment.humidity_inside;
     lv_subject_t * const state_nmea_environment_temperature_outside = &system_state.nmea.environment.temperature_outside;
-    lv_subject_t * const state_nmea_environment_humidity_outside = &system_state.nmea.environment.temperature_outside;
+    lv_subject_t * const state_nmea_environment_humidity_outside = &system_state.nmea.environment.humidity_outside;
     lv_subject_t * const state_nmea_environment_temperature_inside_text = &system_state.nmea.environment.temperature_inside_text;
     lv_subject_t * const state_nmea_environment_humidity_inside_text = &system_state.nmea.environment.humidity_inside_text;
     lv_subject_t * const state_nmea_environment_temperature_outside_text = &system_state.nmea.environment.temperature_outside_text;
-    lv_subject_t * const state_nmea_environment_humidity_outside_text = &system_state.nmea.environment.temperature_outside_text;
+    lv_subject_t * const state_nmea_environment_humidity_outside_text = &system_state.nmea.environment.humidity_outside_text;
 // -----Victron-----
     // House Battery
     lv_subject_t * const state_victron_house_battery_voltage = &system_state.victron.house_battery.voltage;
